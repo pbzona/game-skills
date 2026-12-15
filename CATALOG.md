@@ -4,7 +4,7 @@ Curated from the Hyperagent knowledge base for procedural village/city builders 
 
 ## Procedural building and world editors
 
-- [Parametric Procedural House Generation and In-World Edit Handles](procedural-building/parametric-procedural-houses.md) — modular footprints, wall bays, roofs, openings, edit handles, linked walkways, procedural walls, and live rebuilds. Source skill `cmulr8gtu02n507ad5ztx10sl`.
+- [Parametric Procedural House Generation and In-World Edit Handles](procedural-building/parametric-procedural-houses.md) — modular footprints, wall bays, roofs, openings, edit handles, seeded settlements, terrain cuts, connected walkways, procedural walls, and live rebuilds. Source skill `cmulr8gtu02n507ad5ztx10sl`.
 - [Measurement-Accurate Architectural Modeling in Three.js](procedural-building/measurement-accurate-architecture.md) — data-driven, to-scale plan/elevation editors, dimensions, snapping, and validation. Adjacent rather than strictly procedural; useful for building-editor workflows. Source skill `cmue6r1qw0as707ad26gsizq9`.
 
 ## Gameplay and game feel
@@ -18,6 +18,8 @@ Curated from the Hyperagent knowledge base for procedural village/city builders 
 - [vgpu WebGPU and Three.js TSL](rendering/vgpu-webgpu-tsl.md) — WGSL modules, the vgpu API, TSL integration, diagnostics, and shader testing. Source skill `cmuewdrl700fw06adhiopu1zy`.
 
 ## Browser testing
+
+For seed sweeps, graph invariants and terrain round trips, see [generated-world tests](testing/agent-browser-threejs-testing.md#generated-world-tests).
 
 - [agent-browser for Web and Three.js Testing](testing/agent-browser-threejs-testing.md) — CLI sessions, deterministic canvas interaction, WebGPU checks, screenshots, and test hooks. Source skill `cmumlsr6m08zl07adnacecmi9`.
 

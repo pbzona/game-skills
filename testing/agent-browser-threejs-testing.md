@@ -42,3 +42,13 @@ Use `agent-browser --webgpu` for a WebGPU launch preset and verify an actual ren
 ## Environment notes
 
 The `agent-browser` install downloads a compatible Chrome build; use `doctor` for setup diagnostics. Supply an alternate Chromium via `--executable-path` if installation/network policy prevents fetching its browser. On Linux, missing Vulkan/Mesa components can prevent software WebGPU; use the CLI's own diagnostics before changing the environment.
+
+## Generated-world tests
+
+Before rendering, run the placement model over fixed seeds covering a steep bank, dense junction, flat site and a site with no feasible route. Record preset, seed, gesture, failed invariant and coordinates. Compare canonical geometry and adjacency, not generated IDs or insertion order. Keep a failing seed as a regression.
+
+- Replay each seed twice and again with an extra cosmetic draw. Compare sorted footprints, door coordinates and graph links; allow visual trim to vary. Assert a minimum occupied count on feasible sites so an empty world cannot pass. Bound retries on impossible sites.
+- From each occupied entrance, traverse legal edges to the public destination. Check edge endpoints, landing clearances and finite travel samples. A door coincident with a landing may produce a zero-length trip: treat it as arrival before normalizing a direction.
+- Try both orders of building and path placement. Reject a blocked branch after a provisional split; compare the pre/post graph, save bytes and history depth. Preview a legal drag, then an illegal tick: retain the legal preview until release, or cancel the whole gesture on Escape.
+- Edit ground beneath overlapping cuts, save, reload and remove the cuts in both orders. Example: base 6, caps 4 and 3, raise base to 7. Removing the deeper cut should reveal 4, removing both should reveal 7. Rebuild the derived surface on load.
+- In the browser, frame the same entrance at street height and overhead. Compare ghost and committed landing, then undo/redo and reload. Check that a real pointer can select the visible owner. Match the camera, clock, viewport and rendering backend for each pair.

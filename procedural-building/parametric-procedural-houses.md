@@ -10,6 +10,16 @@
 - Define roof height through one `roofAt(c)` function, including the curve profile. Gables, dormers and chimneys should query this same surface to stay attached during pitch/curve edits.
 - Cap eave drop and lift the roof as needed; steep slopes should not lower eaves to knee height.
 
+## Growing a connected settlement
+
+1. Choose one public destination with a feasible entrance (a station, plaza or ferry). Reserve its approach before filling blocks. Grow a short street spine from that entrance. Sample frontages along the spine, facing the street, instead of scattering buildings and hoping paths fit later.
+2. Split randomness by purpose: hash the world seed with the district, stable lot coordinates and a tag such as `layout` or `trim`. Break equal scores by lot key. An extra shutter roll must not move a road. Budget attempts per lot; keep an empty view corridor when none fit.
+3. Try each pose in a scratch model. Sample the footprint across terrain cells, including the threshold, stair feet and each support. Use the same local-to-world doorway transform for fitting, preview, geometry and navigation. Reject buried thresholds and obstructed approaches **before** scoring legal candidates by access length, grading and cursor distance.
+4. Try nearby endpoints, then projected span splits. Subtract both landing intrusions from the horizontal run before testing rise. Check the full swept width, pads, railing gaps and branch angles in both placement orders. Exempt just the intended doorway contact. Recheck neighbouring branches after moving a post or widening a deck.
+5. Publish the building, any split, and its access as one undoable edit only after a graph search reaches the destination from the new threshold. On failure discard the candidate including provisional IDs. Use this connectivity requirement for generated occupied lots; players may still want detached scenery.
+
+**Worked example — hillside tram stop.** The platform is at elevation 2. A shop threshold at 3 is three units away in plan. Each landing occupies 0.5 of the run. With a maximum grade of 0.4, the apparent 1/3 grade passes but the usable grade is 1/2. Try a four-unit approach (1/3 usable grade), checking its swept width against the shelter. If it fits, open the rail only at the join; otherwise leave the lot as a garden. For a seeded replay and rejection checks, see [generated-world tests](../testing/agent-browser-threejs-testing.md#generated-world-tests).
+
 ## Joining volumes and solving roofs
 
 - Treat volumes as joined when rectangle edges touch and overlap. Skip wall bays whose outward probes fall inside another walled volume; joined walls are interior.
@@ -31,7 +41,7 @@
 - A partial floor lift can split one volume into as many as three pieces. Lower adjacent pieces form usable flat-roof terraces; openings can connect a wall bay to a same-level terrace.
 - After every edit, relink walkways: snap the far end to the linked house's facing wall and slide the walkway laterally to maintain attachment. Check nearby-house overlap and roll back if needed; if a valid connection is no longer possible, unlink it and notify the player.
 - Model raised decks and upper walkways as bridges for occupancy checks: permit paths and low props underneath, while refusing terrain changes and new buildings. Refit bridges against buildings, not low underpass props.
-- Record the terrain/path cells painted by an object's auto-path so they can be reverted when the object moves or is removed.
+- Store editable base heights separately from derived cuts. Index affected cells per path. On a move, recompute the union of old and new cells from the current base and remaining modifiers. Restoring a stale height snapshot erases later brush strokes. For overlapping downward caps, use the minimum of the base and all caps; an untouched cell reads its base.
 
 ## Procedural walls
 
